@@ -1,3 +1,6 @@
-python-telegram-bot>=20.0,<21.0
+python-telegram-bot>=20# requirements.txt create karein
+cat > requirements.txt << EOF
+python-telegram-bot==21.8
 APScheduler==3.10.4
 psutil==5.9.8
+EOF
