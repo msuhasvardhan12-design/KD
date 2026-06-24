@@ -1,92 +1,28 @@
-# Version Control
-.git/
-.gitignore
-.gitattributes
+FROM python:3.11-slim
 
-# Environment Files
-.env
-.env.local
-.env.*.local
-.env.example
+WORKDIR /app
 
-# Database Files
-*.db
-*.sqlite
-*.sqlite3
-*.db-journal
-/data/
-/database/
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
 
-# Log Files
-*.log
-logs/
-*.log.*
+RUN apt-get update && apt-get install -y \
+    gcc \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
 
-# Python Cache
-__pycache__/
-*.py[cod]
-*.pyo
-*.pyc
-*.pyd
+COPY requirements.txt .
 
-# Build & Distribution
-build/
-dist/
-*.egg-info/
-*.egg
+RUN pip install --upgrade pip && \
+    pip install -r requirements.txt
 
-# Virtual Environment
-venv/
-env/
-ENV/
-.venv/
+COPY . .
 
-# IDE
-.vscode/
-.idea/
-.DS_Store
-*.swp
-*.swo
+RUN mkdir -p /app/data /app/logs
 
-# Testing
-.pytest_cache/
-.coverage
-.tox/
-.mypy_cache/
-tests/
+RUN adduser --disabled-password --gecos "" botuser && \
+    chown -R botuser:botuser /app
 
-# Docker
-.dockerignore
-docker-compose.yml
-.docker/
+USER botuser
 
-# Railway
-.railway/
-railway.json
-
-# Security
-*.pem
-*.key
-*.crt
-*.p12
-secrets/
-keys/
-
-# Temporary Files
-*.tmp
-*.temp
-*.bak
-*.backup
-*.cache
-
-# Documentation
-README.md
-LICENSE
-*.md
-docs/
-
-# OS Files
-Thumbs.db
-.DS_Store
-*.dll
-*.exe
+CMD ["python", "bot.py"]
