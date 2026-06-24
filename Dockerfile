@@ -1,3 +1,4 @@
+cat > Dockerfile << 'EOF'
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -26,3 +27,4 @@ RUN adduser --disabled-password --gecos "" botuser && \
 USER botuser
 
 CMD ["python", "bot.py"]
+EOF
