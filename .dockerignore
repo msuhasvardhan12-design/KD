@@ -11,7 +11,7 @@ CVS/
 .github/
 
 # ============================================
-# ENVIRONMENT FILES (Don't include in Docker)
+# ENVIRONMENT FILES
 # ============================================
 .env
 .env.local
@@ -240,3 +240,9 @@ ehthumbs.db
 *.dll
 *.exe
 *.msi
+
+# ❌❌❌ LINE 19 - ISE HATAO YA COMMENT KARO ❌❌❌
+# requirements.txt   <-- IS LINE KO HATAO YA COMMENT KARO
+
+# ✅ YE SAHI HAI - requirements.txt KO IGNORE MAT KARO
+# requirements.txt is needed for Docker build!
