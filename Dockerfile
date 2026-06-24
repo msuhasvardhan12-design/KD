@@ -1,42 +1,92 @@
-# Use official Python runtime as base image
-FROM python:3.11-slim
+# Version Control
+.git/
+.gitignore
+.gitattributes
 
-# Set working directory
-WORKDIR /app
+# Environment Files
+.env
+.env.local
+.env.*.local
+.env.example
 
-# Set environment variables
-ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1
+# Database Files
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+/data/
+/database/
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    gcc \
-    python3-dev \
-    && rm -rf /var/lib/apt/lists/*
+# Log Files
+*.log
+logs/
+*.log.*
 
-# Copy requirements file first (for better caching)
-COPY requirements.txt .
+# Python Cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyc
+*.pyd
 
-# Install Python dependencies
-RUN pip install --upgrade pip && \
-    pip install -r requirements.txt
+# Build & Distribution
+build/
+dist/
+*.egg-info/
+*.egg
 
-# Copy project files
-COPY . .
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
 
-# Create directories for data and logs
-RUN mkdir -p /app/data /app/logs
+# IDE
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*.swo
 
-# Create a non-root user to run the bot
-RUN adduser --disabled-password --gecos "" botuser && \
-    chown -R botuser:botuser /app
+# Testing
+.pytest_cache/
+.coverage
+.tox/
+.mypy_cache/
+tests/
 
-# Switch to non-root user
-USER botuser
+# Docker
+.dockerignore
+docker-compose.yml
+.docker/
 
-# ❌ REMOVE THIS LINE - Railway doesn't support VOLUME
-# VOLUME ["/app/data"]
+# Railway
+.railway/
+railway.json
 
-# Command to run the bot
-CMD ["python", "bot.py"]
+# Security
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+keys/
+
+# Temporary Files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+
+# Documentation
+README.md
+LICENSE
+*.md
+docs/
+
+# OS Files
+Thumbs.db
+.DS_Store
+*.dll
+*.exe
