@@ -1,0 +1,242 @@
+# ============================================
+# VERSION CONTROL
+# ============================================
+.git/
+.gitignore
+.gitattributes
+.gitmodules
+.svn/
+.hg/
+CVS/
+.github/
+
+# ============================================
+# ENVIRONMENT FILES (Don't include in Docker)
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.example
+
+# ============================================
+# DATABASE FILES (Will be created at runtime)
+# ============================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+/data/
+/database/
+*.pkl
+
+# ============================================
+# LOG FILES
+# ============================================
+*.log
+logs/
+*.log.*
+bot.log
+
+# ============================================
+# PYTHON CACHE & COMPILED FILES
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyo
+*.pyc
+*.pyd
+
+# ============================================
+# BUILD & DISTRIBUTION
+# ============================================
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ============================================
+# VIRTUAL ENVIRONMENT
+# ============================================
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+virtualenv/
+.conda/
+.python-version
+
+# ============================================
+# IDE & EDITOR FILES
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+Desktop.ini
+Thumbs.db
+.ropeproject/
+*.iml
+
+# ============================================
+# TESTING
+# ============================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+*.test
+tests/
+test_*.py
+*_test.py
+
+# ============================================
+# DOCKER SPECIFIC
+# ============================================
+.dockerignore
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+.docker/
+docker/
+
+# ============================================
+# RAILWAY SPECIFIC
+# ============================================
+.railway/
+railway.json
+*.railway
+
+# ============================================
+# DEPLOYMENT & CONFIG
+# ============================================
+*.pid
+*.lock
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+*.plan
+terraform/
+*.cfg
+*.conf
+*.config
+
+# ============================================
+# SECURITY & KEYS
+# ============================================
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.cer
+*.p7b
+*.p7c
+secrets/
+keys/
+*.gpg
+*.asc
+*.sig
+*.enc
+
+# ============================================
+# TEMPORARY FILES
+# ============================================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+*.sw
+*.swo
+*~
+*.orig
+*.rej
+*.patch
+dump.rdb
+
+# ============================================
+# JUPYTER NOTEBOOKS
+# ============================================
+.ipynb_checkpoints/
+*.ipynb
+
+# ============================================
+# MISC
+# ============================================
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+*.gz
+*.bz2
+*.xz
+*.whl
+*.iso
+*.dmg
+*.pkg
+*.deb
+*.rpm
+
+# ============================================
+# DOCUMENTATION (Not needed in container)
+# ============================================
+README.md
+LICENSE
+*.md
+docs/
+examples/
+*.txt
+*.rst
+CHANGELOG.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+
+# ============================================
+# OS FILES
+# ============================================
+Thumbs.db
+.DS_Store
+Desktop.ini
+ehthumbs.db
+*.dll
+*.exe
+*.msi
